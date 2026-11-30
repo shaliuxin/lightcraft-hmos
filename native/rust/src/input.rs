@@ -64,6 +64,12 @@ pub struct State {
     touches: BTreeMap<u64, Pos2>,
     touch_primary: Option<u64>,
     pending: Vec<Event>,
+    /// Device density: physical px per logical point. HarmonyOS native xcomponent reports
+    /// touch/pointer coordinates in physical pixels, but egui is laid out in logical points
+    /// (`screen_rect = physical / scale`, `pixels_per_point = scale`). Every pointer coordinate
+    /// must therefore be divided by this before reaching egui, or each tap lands `scale`× too
+    /// far and no widget ever registers a click. Set once at worker start (density is constant).
+    scale: f32,
 }
 
 fn button_for(i: i32) -> PointerButton {
@@ -75,6 +81,18 @@ fn button_for(i: i32) -> PointerButton {
 }
 
 impl State {
+    /// Set the device density (physical px per logical point) used to translate native
+    /// physical-pixel coordinates into egui logical points.
+    pub fn set_scale(&mut self, scale: f32) {
+        self.scale = scale;
+    }
+
+    /// Convert a native physical-pixel coordinate to an egui logical point.
+    fn to_point(&self, x: f32, y: f32) -> Pos2 {
+        let s = self.scale.max(0.01);
+        Pos2::new(x / s, y / s)
+    }
+
     /// Drain and return the events queued so far (called once per frame before the UI pass).
     pub fn take_pending(&mut self) -> Vec<Event> {
         std::mem::take(&mut self.pending)
@@ -93,7 +111,7 @@ impl State {
         match input.kind.as_str() {
             "touch" => {
                 let now: BTreeMap<u64, Pos2> =
-                    input.points.iter().map(|p| (p.id, Pos2::new(p.x, p.y))).collect();
+                    input.points.iter().map(|p| (p.id, self.to_point(p.x, p.y))).collect();
                 for (id, pos) in now.iter() {
                     if !self.touches.contains_key(id) {
                         if self.touch_primary.is_none() {
@@ -125,7 +143,7 @@ impl State {
                 self.touches = now;
             }
             "pointer" => {
-                let pos = Pos2::new(input.x, input.y);
+                let pos = self.to_point(input.x, input.y);
                 let button = button_for(input.button);
                 match input.action {
                     0 => {

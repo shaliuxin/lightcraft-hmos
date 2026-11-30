@@ -157,6 +157,11 @@ fn worker(config: Config, rx: mpsc::Receiver<Message>) {
     ctx.set_request_repaint_callback(|_info| send(Message::Wake));
     let mut render: Option<Render> = None;
     let mut input_state = InputState::default();
+    // Native touch/pointer coords arrive in physical px; egui is laid out in logical points
+    // (screen_rect = physical/scale, pixels_per_point = scale). Divide them by the device
+    // density before they reach egui, otherwise every tap lands `scale`× too far and no button
+    // ever registers a click (the "welcome-window buttons are unclickable" symptom).
+    input_state.set_scale(config.scale.max(0.01));
     let mut active = true;
     let mut started = false;
 
