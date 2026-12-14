@@ -1,11 +1,15 @@
 Vendored upstream (offline-self-contained port; .git removed so it commits as regular files).
 source: https://github.com/storytold/lightcraft.git
-commit: 84fad67b66816941bd8b35adf86f60ec5155413c  (tag v0.22.0)
-version: 0.22.0
-vendored: 2026-11-30
+commit: 4ddea79 (tag v0.23.0)
+version: 0.23.0
+vendored: 2026-12-14
 
 History:
   0.21.1  361e3bc  vendored 2026-11-24
   0.22.0  84fad67  vendored 2026-11-30  (major craft-libs cutover: ~20 shared crates from
           storytold/craft-libs @ rev b2d2a1e94; in-tree `crates/heif` removed -> craft-heif;
           egui still 0.37 @ storytold fork 6d518fc; wgpu still 30.0.1 @ vendored wgpu-hal)
+  0.23.0  4ddea79  vendored 2026-12-14  (UI rebuilt on shared Craft framework #4750;
+          craft/craft-control/craft-automation @ craft-libs rev cbb530c, craft-nightly @ 8945bdb;
+          rest of craft-libs still @ b2d2a1e94; library format upgraded - older versions cannot
+          open a 0.23.0 library; egui/wgpu unchanged per workspace Cargo.toml)
