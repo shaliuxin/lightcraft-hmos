@@ -211,6 +211,33 @@ impl State {
                     });
                 }
             }
+            "ime" => {
+                // Committed text / edits from the native input method (soft keyboard). The C++
+                // bridge forwards IME callbacks here: action 0 = insert text, 1 = delete
+                // backward, 2 = delete forward, 3 = keyboard show/hide status (no egui event).
+                match input.action {
+                    0 => {
+                        if !input.text.is_empty() {
+                            self.pending.push(Event::Text(input.text.clone()));
+                        }
+                    }
+                    1 => self.pending.push(Event::Key {
+                        key: Key::Backspace,
+                        physical_key: None,
+                        pressed: true,
+                        repeat: false,
+                        modifiers: Default::default(),
+                    }),
+                    2 => self.pending.push(Event::Key {
+                        key: Key::Delete,
+                        physical_key: None,
+                        pressed: true,
+                        repeat: false,
+                        modifiers: Default::default(),
+                    }),
+                    _ => {}
+                }
+            }
             "axis" => {
                 if input.zoom > 0.0 {
                     self.pending.push(Event::Zoom((input.zoom - 1.0) * 10.0));
@@ -238,36 +265,42 @@ impl State {
     }
 }
 
-/// Map HarmonyOS `OH_NativeXComponent_KeyCode` values to egui keys (letters/digits arrive as text).
+/// Map HarmonyOS `OH_NativeXComponent_KeyCode` values to egui keys.
+///
+/// The previous table was offset by a few codes and silently mis-mapped whole families: it sent
+/// 2053 (actually `KEY_ENVELOPE`) as Backspace — while the real Backspace (`KEY_DEL` = 2055) was
+/// mapped to `Key::A`, so the soft/hardware backspace key typed "A" instead of deleting — and it
+/// put Escape at 2051 (`KEY_SYM`), Tab at 2052 (`KEY_EXPLORER`), the arrows at 2074-2077
+/// (`KEY_CAPS_LOCK`/`SCROLL_LOCK`/`META_*`), and F1-F12 at 2083-2094. The values below match the
+/// official enum in `ace/xcomponent/native_xcomponent_key_event.h` one-for-one.
 fn map_key(code: i32) -> Option<Key> {
     Some(match code {
-        2050 => Key::Space,
+        // DPAD arrows + center (the real arrow keys).
+        2012 => Key::ArrowUp,
+        2013 => Key::ArrowDown,
+        2014 => Key::ArrowLeft,
+        2015 => Key::ArrowRight,
+        2016 => Key::Enter, // DPAD_CENTER
         2043 => Key::Comma,
         2044 => Key::Period,
-        2051 => Key::Escape,
-        2052 => Key::Tab,
-        2053 => Key::Backspace,
+        2049 => Key::Tab,
+        2050 => Key::Space,
         2054 => Key::Enter,
-        2055 => Key::A,
-        2064 => Key::L,
-        2070 => Key::Z,
-        2071 => Key::X,
-        2074 => Key::ArrowUp,
-        2075 => Key::ArrowLeft,
-        2076 => Key::ArrowRight,
-        2077 => Key::ArrowDown,
-        2083 => Key::F1,
-        2084 => Key::F2,
-        2085 => Key::F3,
-        2086 => Key::F4,
-        2087 => Key::F5,
-        2088 => Key::F6,
-        2089 => Key::F7,
-        2090 => Key::F8,
-        2091 => Key::F9,
-        2092 => Key::F10,
-        2093 => Key::F11,
-        2094 => Key::F12,
+        2055 => Key::Backspace, // KEY_DEL — the backspace key
+        2070 => Key::Escape,
+        2071 => Key::Delete, // KEY_FORWARD_DEL
+        2090 => Key::F1,
+        2091 => Key::F2,
+        2092 => Key::F3,
+        2093 => Key::F4,
+        2094 => Key::F5,
+        2095 => Key::F6,
+        2096 => Key::F7,
+        2097 => Key::F8,
+        2098 => Key::F9,
+        2099 => Key::F10,
+        2100 => Key::F11,
+        2101 => Key::F12,
         _ => return None,
     })
 }

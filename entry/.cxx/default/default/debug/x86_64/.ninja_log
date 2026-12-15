@@ -1,8 +1,19 @@
 # ninja log v7
 27	2667	8171905228326498	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
-61	4912	8171982542108494	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
-20	1584	8172209743498851	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
-19	1467	8172295409566728	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
-54	1663	8177086979389784	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
-19	1488	8177125688397139	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
-44	1457	8189309319479050	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
+57	1374	8189434417724751	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	3ec198b6a24aa293
+21	5176	8189456595714478	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+5177	6508	8189456647278137	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+16	1345	8189470908132404	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1347	2585	8189470921446835	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+7	1596	8189473829269011	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1598	3482	8189473845164380	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+14	1296	8189475891393476	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1298	2494	8189475904232391	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+30	1270	8189478764732908	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1272	2501	8189478777153625	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+20	1733	8189641065466507	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1734	4048	8189641082605962	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+21	3573	8189650311261076	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+3574	4816	8189650346777024	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f
+13	1328	8189691272261397	CMakeFiles/lightcraft.dir/bridge.cpp.o	1d9f1bdf43b95580
+1330	2534	8189691285424033	C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/build/default/intermediates/cmake/default/obj/x86_64/liblightcraft.so	e4af6d6228ed8e9f

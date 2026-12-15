@@ -194,9 +194,29 @@ bool Key(OH_NativeXComponent* c, void*) {
     int key = static_cast<int>(code);
     std::string text;
     if (!ctrl && !alt && action == OH_NATIVEXCOMPONENT_KEY_ACTION_DOWN) {
-        if (key >= 2017 && key <= 2042) text.push_back(static_cast<char>((shift != caps ? 'A' : 'a') + key - 2017));
-        else if (key >= 2000 && key <= 2009) text.push_back(shift ? ")!@#$%^&*("[key - 2000] : static_cast<char>('0' + key - 2000));
-        else if (key == 2050) text = " ";
+        // Hardware-keyboard text. `upper` is shift OR caps (the old `shift != caps` XOR was
+        // wrong: with caps on, plain letters came out lower-case). Punctuation now covered too.
+        const bool upper = shift || caps;
+        if (key >= 2017 && key <= 2042) {
+            text.push_back(static_cast<char>((upper ? 'A' : 'a') + key - 2017));
+        } else if (key >= 2000 && key <= 2009) {
+            text.push_back(shift ? ")!@#$%^&*("[key - 2000] : static_cast<char>('0' + key - 2000));
+        } else if (key == 2050) {
+            text = " ";
+        } else if (key == 2043) {
+            text = shift ? "<" : ",";
+        } else if (key == 2044) {
+            text = shift ? ">" : ".";
+        } else if (key >= 2056 && key <= 2063) {
+            static const char lo[] = "`-=[]\\;'";
+            static const char up[] = "~_+{}|:\"";
+            const size_t i = static_cast<size_t>(key - 2056);
+            text = upper ? std::string(1, up[i]) : std::string(1, lo[i]);
+        } else if (key == 2064) {
+            text = upper ? "?" : "/";
+        } else if (key == 2065) {
+            text = "@";
+        }
     }
     Json("{\"kind\":\"key\",\"action\":" + std::to_string(static_cast<int>(action)) +
          ",\"code\":" + std::to_string(key) +
@@ -253,7 +273,12 @@ napi_value InitHost(napi_env env, napi_callback_info info) {
     }
     if (!vsync) vsync = OH_NativeVSync_Create("LightCraft", 10);
     bool started = lc_init(reinterpret_cast<const uint8_t*>(config.data()), config.size(), NotifyRust);
-    if (!started) NotifyRust(0, reinterpret_cast<const uint8_t*>("{\"kind\":\"error\",\"text\":\"Native init failed\"}"), 49, nullptr, 0);
+    if (!started) {
+        // NB: pass the string's own size — hand-counted lengths previously truncated the
+        // JSON and crashed ArkTS JSON.parse (SyntaxError) on every launch.
+        const std::string msg = "{\"kind\":\"error\",\"text\":\"Native init failed\"}";
+        NotifyRust(0, reinterpret_cast<const uint8_t*>(msg.data()), msg.size(), nullptr, 0);
+    }
     return Undefined(env);
 }
 napi_value Input(napi_env env, napi_callback_info info) {

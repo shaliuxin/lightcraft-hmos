@@ -229,8 +229,8 @@ CMAKE_SYSTEM_NAME:UNINITIALIZED=OHOS
 //Path to a program.
 CMAKE_TAPI:FILEPATH=CMAKE_TAPI-NOTFOUND
 
-//The CMake toolchain file
-CMAKE_TOOLCHAIN_FILE:FILEPATH=C:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/build/cmake/hmos.toolchain.cmake
+//No help, variable specified on the command line.
+CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=C:\Program Files\Huawei\DevEco Studio\sdk\default\hms\native\build\cmake\hmos.toolchain.cmake
 
 //If this value is on, makefiles will be generated without the
 // .SILENT directive, and all commands will be echoed to the console
@@ -254,7 +254,7 @@ PACKAGE_FIND_FILE:UNINITIALIZED=C:\Users\mingh\WorkBuddy\2026-11-20-15-25-21\lig
 UNIX:BOOL=TRUE
 
 //Dependencies for the target
-lightcraft_LIB_DEPENDS:STATIC=general;C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/native/rust/target/aarch64-unknown-linux-ohos/release/liblightcraft_hmos.a;general;ace_napi.z;general;ace_ndk.z;general;native_window;general;native_vsync;general;hilog_ndk.z;general;EGL;general;GLESv3;general;dl;general;m;general;pthread;
+lightcraft_LIB_DEPENDS:STATIC=general;C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/native/rust/target/aarch64-unknown-linux-ohos/release/liblightcraft_hmos.a;general;ace_napi.z;general;ace_ndk.z;general;native_window;general;native_vsync;general;hilog_ndk.z;general;ohinputmethod;general;EGL;general;GLESv3;general;dl;general;m;general;pthread;
 
 //Value Computed by CMake
 lightcraft_native_BINARY_DIR:STATIC=C:/Users/mingh/WorkBuddy/2026-11-20-15-25-21/lightcraft-hmos/entry/.cxx/default/default/debug/arm64-v8a

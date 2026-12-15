@@ -7,6 +7,7 @@ upstream/lightcraft/target/
 
 # --- HarmonyOS / DevEco build output ---
 entry/build/
+entry/.cxx/
 .hvigor/
 .ohos/
 .preview/

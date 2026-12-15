@@ -155,6 +155,15 @@ fn worker(config: Config, rx: mpsc::Receiver<Message>) {
     let ctx = egui::Context::default();
     // egui asks for another frame (animation / state change); route it to a vsync request.
     ctx.set_request_repaint_callback(|_info| send(Message::Wake));
+    // 0.23.0: the UI is rebuilt on the shared Craft framework. The host MUST install the
+    // framework runtime into this context before the first pass (mirrors the desktop host,
+    // apps/lightcraft/src/main.rs): the runtime's egui plugin owns the per-frame input-hook
+    // chain (press routing, one-press rule, overlay/dialog interaction, focus) and the
+    // overlay runtime that presents every dialog. Without it the app still renders, but every
+    // click is dead — the "welcome screen buttons do not respond" symptom.
+    if let Err(e) = app.try_install_framework(&ctx) {
+        bridge::notify(0, "diagnostic", &format!("framework runtime install failed: {e}"), &[]);
+    }
     let mut render: Option<Render> = None;
     let mut input_state = InputState::default();
     // Native touch/pointer coords arrive in physical px; egui is laid out in logical points
@@ -164,6 +173,9 @@ fn worker(config: Config, rx: mpsc::Receiver<Message>) {
     input_state.set_scale(config.scale.max(0.01));
     let mut active = true;
     let mut started = false;
+    // Whether the soft keyboard was last asked to show; only notify ArkTS on a change so the
+    // keyboard pops exactly when a text edit gains focus and retracts when it loses it.
+    let mut last_kb = false;
 
     loop {
         let message = match rx.recv() {
@@ -242,6 +254,13 @@ fn worker(config: Config, rx: mpsc::Receiver<Message>) {
                             app.logic(ui.ctx());
                             app.ui(ui);
                         });
+                        // Pop / retract the soft keyboard only while a text edit has focus. The
+                        // CJK-capable native IME is attached at init; this just decides visibility.
+                        let wants_kb = ctx.text_edit_focused();
+                        if wants_kb != last_kb {
+                            last_kb = wants_kb;
+                            bridge::notify(0, "keyboard", if wants_kb { "show" } else { "hide" }, &[]);
+                        }
                         let (w, h) = (r.config.width, r.config.height);
                         let shape_count = full.shapes.len();
                         let tex_count = full.textures_delta.set.len();
