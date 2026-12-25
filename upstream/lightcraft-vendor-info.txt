@@ -1,8 +1,8 @@
 Vendored upstream (offline-self-contained port; .git removed so it commits as regular files).
 source: https://github.com/storytold/lightcraft.git
-commit: 4ddea79 (tag v0.23.0)
-version: 0.23.0
-vendored: 2026-12-14
+commit: 3fce8cc (tag v0.24.0)
+version: 0.24.0
+vendored: 2026-12-25
 
 History:
   0.21.1  361e3bc  vendored 2026-11-24
@@ -13,3 +13,6 @@ History:
           craft/craft-control/craft-automation @ craft-libs rev cbb530c, craft-nightly @ 8945bdb;
           rest of craft-libs still @ b2d2a1e94; library format upgraded - older versions cannot
           open a 0.23.0 library; egui/wgpu unchanged per workspace Cargo.toml)
+  0.24.0  3fce8cc  vendored 2026-12-25  (all craft-libs deps consolidated to single rev
+          ef61dfc; egui fork rev 07c2053 -> f911a07; winit fork rev a517b38 -> 60d49be;
+          host [patch.crates-io] 14 egui entries + 1 winit entry bumped; Cargo.lock re-resolved)
